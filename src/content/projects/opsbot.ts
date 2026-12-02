@@ -9,9 +9,8 @@ export const opsbot: Project = {
   role: 'Designer and developer (in-house tool at Quixotic Creatives)',
   type: 'Discord bot for reminders and Trello order tracking',
   stack: ['Python', 'discord.py', 'Trello REST API', 'SQLite', 'python-dotenv'],
-  links: {
-    github: 'https://github.com/NazimAli28/OpsBot-Discord-Reminders-Trello-Orders',
-  },
+  links: {},
+  featured: false,
   cover: {
     src: '/projects/opsbot/reminders.webp',
     thumb: '/projects/opsbot/reminders-thumb.webp',
@@ -54,7 +53,7 @@ export const opsbot: Project = {
     },
     {
       title: 'Move orders between lists',
-      body: '/order_move shows a private dropdown of the board\'s other lists. The result posts to the channel so the team sees the change.',
+      body: "/order_move shows a private dropdown of the board's other lists. The result posts to the channel so the team sees the change.",
     },
     {
       title: 'Comments and attachments',
@@ -62,7 +61,7 @@ export const opsbot: Project = {
     },
     {
       title: 'Due dates',
-      body: '/set_order_due_date sets or changes a card\'s due date from a date and a time, so deadlines stay on the board.',
+      body: "/set_order_due_date sets or changes a card's due date from a date and a time, so deadlines stay on the board.",
     },
   ],
   gallery: [
@@ -114,28 +113,52 @@ export const opsbot: Project = {
       {
         name: 'Discord',
         nodes: [
-          { id: 'users', label: 'Team members', detail: 'Run slash commands and receive reminder pings.' },
+          {
+            id: 'users',
+            label: 'Team members',
+            detail: 'Run slash commands and receive reminder pings.',
+          },
         ],
       },
       {
         name: 'Bot',
         nodes: [
-          { id: 'main', label: 'main.py', detail: 'discord.py client, command tree and the 10 second reminder loop.' },
-          { id: 'startup', label: 'Startup catch-up', detail: 'Sends reminders missed while offline, marked as missed.' },
+          {
+            id: 'main',
+            label: 'main.py',
+            detail: 'discord.py client, command tree and the 10 second reminder loop.',
+          },
+          {
+            id: 'startup',
+            label: 'Startup catch-up',
+            detail: 'Sends reminders missed while offline, marked as missed.',
+          },
         ],
       },
       {
         name: 'Modules',
         nodes: [
-          { id: 'reminders', label: 'reminder_commands.py', detail: 'Date parsing and reminder storage.' },
-          { id: 'trello', label: 'trello_commands.py', detail: 'Search, move, comment, attach and due-date helpers.' },
+          {
+            id: 'reminders',
+            label: 'reminder_commands.py',
+            detail: 'Date parsing and reminder storage.',
+          },
+          {
+            id: 'trello',
+            label: 'trello_commands.py',
+            detail: 'Search, move, comment, attach and due-date helpers.',
+          },
         ],
       },
       {
         name: 'Data and services',
         nodes: [
           { id: 'sqlite', label: 'SQLite', detail: 'Active and past reminders, stored in UTC.' },
-          { id: 'trello-api', label: 'Trello REST API', detail: 'Board lists, cards, comments, attachments and due dates.' },
+          {
+            id: 'trello-api',
+            label: 'Trello REST API',
+            detail: 'Board lists, cards, comments, attachments and due dates.',
+          },
         ],
       },
     ],
@@ -145,17 +168,20 @@ export const opsbot: Project = {
       title: 'Persist reminders in SQLite',
       problem: 'In-memory timers vanish when the bot restarts, so reminders could be lost.',
       choice: 'Store reminders in SQLite and send any overdue ones on startup, labelled as missed.',
-      tradeoff: 'A missed reminder arrives late, but nothing is dropped. It adds a small database to maintain.',
+      tradeoff:
+        'A missed reminder arrives late, but nothing is dropped. It adds a small database to maintain.',
     },
     {
       title: 'Poll every 10 seconds',
       problem: 'The bot needs to fire reminders close to their due time.',
       choice: 'Use a discord.py tasks.loop that checks for due reminders every 10 seconds.',
-      tradeoff: 'A reminder can be up to 10 seconds late, but the loop is simple and easy to debug.',
+      tradeoff:
+        'A reminder can be up to 10 seconds late, but the loop is simple and easy to debug.',
     },
     {
       title: 'Store UTC, show local time',
-      problem: 'The team enters times in its local timezone, while servers and databases need one stable reference.',
+      problem:
+        'The team enters times in its local timezone, while servers and databases need one stable reference.',
       choice: 'Parse input as Asia/Karachi time and store everything in UTC.',
       tradeoff: 'The timezone is fixed in code, so other regions would need a setting.',
     },
@@ -177,7 +203,4 @@ export const opsbot: Project = {
     'The timezone and the card-naming rule are hard-coded. Moving them to configuration would make the bot easier to reuse.',
     'Splitting reminders and Trello into their own modules kept main.py focused on Discord, which made changes easier to reason about.',
   ],
-  aiNote:
-    'I built OpsBot with generative AI coding assistants to speed up writing, refactoring and documenting. I owned the requirements, the design, the Trello workflow and the final review of every change.',
-  accent: 'cyan',
 }

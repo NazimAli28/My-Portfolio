@@ -7,7 +7,13 @@ import { applyPendingScroll } from '@/lib/route-scroll'
  * Wraps every page. On mount it applies the pending scroll (top / restored / hash)
  * and moves focus to the page's h1 for screen-reader and keyboard users.
  */
-export function PageTransition({ children, focusHeading = true }: { children: ReactNode; focusHeading?: boolean }) {
+export function PageTransition({
+  children,
+  focusHeading = true,
+}: {
+  children: ReactNode
+  focusHeading?: boolean
+}) {
   useLayoutEffect(() => {
     applyPendingScroll()
     if (focusHeading && document.body.dataset.routed === 'true') {

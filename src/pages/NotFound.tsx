@@ -8,24 +8,22 @@ export default function NotFound() {
     <PageTransition>
       <Seo title="Page not found" />
       <section className="container-page flex min-h-dvh flex-col justify-center pt-28 pb-20">
-        <p className="wordmark text-violet/25 select-none" aria-hidden="true">
-          404
-        </p>
-        <h1 tabIndex={-1} className="mt-6 text-4xl font-semibold outline-none sm:text-5xl">
+        <p className="text-muted">Error 404</p>
+        <h1 tabIndex={-1} className="mt-4 text-5xl outline-none sm:text-6xl">
           This page doesn't exist.
         </h1>
-        <p className="measure mt-4 text-lg text-muted">
+        <p className="measure text-muted mt-4 text-lg">
           The link may be old or mistyped. Head back home, or open one of the case studies.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/" className="rounded-full bg-violet px-6 py-3 font-semibold text-white">
+          <Link to="/" className="bg-accent-fill rounded-full px-5 py-2.5 font-semibold text-white">
             Go to the home page
           </Link>
           {projects.map((p) => (
             <Link
               key={p.slug}
               to={`/projects/${p.slug}`}
-              className="rounded-full border border-line px-6 py-3 font-semibold transition-colors hover:border-cyan hover:text-cyan"
+              className="border-line hover:border-text rounded-full border px-5 py-2.5 font-medium transition-colors"
             >
               {p.title}
             </Link>

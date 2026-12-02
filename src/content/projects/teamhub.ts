@@ -18,9 +18,8 @@ export const teamhub: Project = {
   role: 'Designer and developer (requirements, database design, review), built with AI coding assistants',
   type: 'Task tracking and performance scoring for a design team',
   stack: ['PHP', 'MySQL / MariaDB', 'mysqli', 'JavaScript', 'Chart.js', 'Apache (XAMPP)'],
-  links: {
-    github: 'https://github.com/NazimAli28/TeamHub-PHP-Task-Management-System',
-  },
+  links: {},
+  featured: false,
   cover: img(
     'admin-dashboard',
     'TeamHub admin dashboard with a form to assign a task to a designer',
@@ -118,23 +117,47 @@ export const teamhub: Project = {
       {
         name: 'Browser',
         nodes: [
-          { id: 'admin', label: 'Admin pages', detail: 'Assign tasks, live records, analytics, employee management.' },
-          { id: 'employee', label: 'Employee pages', detail: 'Personal dashboard, task list, live timers.' },
-          { id: 'tv', label: 'TV display', detail: 'Full-screen leaderboard with bonus pop-up and sound.' },
+          {
+            id: 'admin',
+            label: 'Admin pages',
+            detail: 'Assign tasks, live records, analytics, employee management.',
+          },
+          {
+            id: 'employee',
+            label: 'Employee pages',
+            detail: 'Personal dashboard, task list, live timers.',
+          },
+          {
+            id: 'tv',
+            label: 'TV display',
+            detail: 'Full-screen leaderboard with bonus pop-up and sound.',
+          },
         ],
       },
       {
         name: 'PHP pages',
         nodes: [
           { id: 'guard', label: 'Session guard', detail: 'Checks login and role on every page.' },
-          { id: 'pages', label: 'Server-rendered pages', detail: 'Procedural PHP with vanilla JS and Chart.js.' },
+          {
+            id: 'pages',
+            label: 'Server-rendered pages',
+            detail: 'Procedural PHP with vanilla JS and Chart.js.',
+          },
         ],
       },
       {
         name: 'JSON API',
         nodes: [
-          { id: 'tasks', label: 'Task endpoints', detail: 'Add, complete, pause and resume, task status.' },
-          { id: 'bonus', label: 'Bonus and polling', detail: 'Bonus points, last-update check, completed tasks, session check.' },
+          {
+            id: 'tasks',
+            label: 'Task endpoints',
+            detail: 'Add, complete, pause and resume, task status.',
+          },
+          {
+            id: 'bonus',
+            label: 'Bonus and polling',
+            detail: 'Bonus points, last-update check, completed tasks, session check.',
+          },
           { id: 'export', label: 'CSV export', detail: 'Downloads task records.' },
         ],
       },
@@ -142,9 +165,21 @@ export const teamhub: Project = {
         name: 'MySQL',
         nodes: [
           { id: 'users', label: 'users', detail: 'Accounts with admin or employee role.' },
-          { id: 'points', label: 'designer_points', detail: 'One row per task, with times and points.' },
-          { id: 'logs', label: 'pause_logs, bonus_logs', detail: 'Pause history and bonus audit trail.' },
-          { id: 'plan', label: 'auto_points_plan', detail: 'Reference data for work types and points.' },
+          {
+            id: 'points',
+            label: 'designer_points',
+            detail: 'One row per task, with times and points.',
+          },
+          {
+            id: 'logs',
+            label: 'pause_logs, bonus_logs',
+            detail: 'Pause history and bonus audit trail.',
+          },
+          {
+            id: 'plan',
+            label: 'auto_points_plan',
+            detail: 'Reference data for work types and points.',
+          },
         ],
       },
     ],
@@ -152,26 +187,34 @@ export const teamhub: Project = {
   decisions: [
     {
       title: 'Plain PHP and mysqli instead of a framework',
-      problem: "The tool had to run on the agency's existing XAMPP setup, and I wanted to ship quickly.",
-      choice: 'Procedural PHP with mysqli, vanilla JavaScript and Chart.js. No build step and no dependencies to install.',
-      tradeoff: 'Deployment is simple, but there is no shared routing, templating or validation layer, so some code is repeated across pages.',
+      problem:
+        "The tool had to run on the agency's existing XAMPP setup, and I wanted to ship quickly.",
+      choice:
+        'Procedural PHP with mysqli, vanilla JavaScript and Chart.js. No build step and no dependencies to install.',
+      tradeoff:
+        'Deployment is simple, but there is no shared routing, templating or validation layer, so some code is repeated across pages.',
     },
     {
       title: 'Calculate points on the server',
       problem: 'If the browser calculated points, a designer could change the number.',
-      choice: 'The browser only shows the timer. When a task is completed, the server reads the stored times and works out the points.',
-      tradeoff: 'Scoring logic lives in one place, but the timer on screen and the final score can differ slightly on a slow connection.',
+      choice:
+        'The browser only shows the timer. When a task is completed, the server reads the stored times and works out the points.',
+      tradeoff:
+        'Scoring logic lives in one place, but the timer on screen and the final score can differ slightly on a slow connection.',
     },
     {
       title: 'AJAX polling instead of WebSockets',
       problem: 'Admins and the TV needed to see changes without reloading.',
-      choice: 'Pages poll a light endpoint for the last update, and use localStorage events to sync open tabs.',
-      tradeoff: 'Updates are near real time rather than instant, but it works on basic Apache hosting with no extra services.',
+      choice:
+        'Pages poll a light endpoint for the last update, and use localStorage events to sync open tabs.',
+      tradeoff:
+        'Updates are near real time rather than instant, but it works on basic Apache hosting with no extra services.',
     },
     {
       title: 'Separate log tables for pauses and bonuses',
       problem: 'Points need to be explainable when a designer asks how a score was reached.',
-      choice: 'Pauses and bonus awards each get their own table with a timestamp, rather than only updating a total.',
+      choice:
+        'Pauses and bonus awards each get their own table with a timestamp, rather than only updating a total.',
       tradeoff: 'More tables and joins, but every adjustment can be traced.',
     },
   ],
@@ -186,7 +229,4 @@ export const teamhub: Project = {
     'Use prepared statements everywhere. Most task queries use them, but some older pages still build SQL directly.',
     'Add automated tests for the scoring formula. The repo has only manual test pages, and scoring is the part that matters most.',
   ],
-  aiNote:
-    'I built TeamHub with AI coding assistants to speed up writing, refactoring and documentation. I owned the requirements, the database design, the scoring rules and the final review of the code. The public repository uses fictional demo data.',
-  accent: 'cyan',
 }

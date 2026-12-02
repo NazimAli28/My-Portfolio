@@ -20,10 +20,9 @@ export const saleshub: Project = {
     'Pest and Playwright',
   ],
   links: {
-    github: 'https://github.com/NazimAli28/SalesHub-PHP-Account-Client-Management-System',
     live: 'https://nazimali28.github.io/SalesHub-PHP-Account-Client-Management-System/',
   },
-  accent: 'violet',
+  featured: true,
   cover: {
     src: '/projects/saleshub/dashboard-dark.webp',
     thumb: '/projects/saleshub/dashboard-dark-thumb.webp',
@@ -84,7 +83,8 @@ export const saleshub: Project = {
       alt: 'Kanban board of sales leads grouped by stage with a pending approval badge on one card',
       w: 1440,
       h: 900,
-      caption: 'Leads board. Drag cards between stages; changes that need approval show a pending badge.',
+      caption:
+        'Leads board. Drag cards between stages; changes that need approval show a pending badge.',
     },
     {
       src: '/projects/saleshub/client-360.webp',
@@ -116,7 +116,8 @@ export const saleshub: Project = {
       alt: 'Command palette overlay searching clients, leads, orders and platform accounts',
       w: 1440,
       h: 900,
-      caption: 'Command palette (Ctrl+K). Searches records across modules without exposing credentials.',
+      caption:
+        'Command palette (Ctrl+K). Searches records across modules without exposing credentials.',
     },
     {
       src: '/projects/saleshub/dashboard-light.webp',
@@ -197,7 +198,8 @@ export const saleshub: Project = {
       problem: 'In v1, role checks were scattered across page files.',
       choice:
         'A single matrix of 71 permissions over 4 roles, enforced by policies with a visibleTo scope on every list.',
-      tradeoff: 'Even admins need an explicit permission, so new features take a little more setup.',
+      tradeoff:
+        'Even admins need an explicit permission, so new features take a little more setup.',
     },
     {
       title: 'Generated API types',
@@ -245,6 +247,4 @@ export const saleshub: Project = {
     'A single permission matrix is easier to review and test than checks spread across screens.',
     'Rebuilding my own v1 showed how much cheaper security and tests are when added from the start.',
   ],
-  aiNote:
-    'I built v2 with Generative AI coding assistants, which sped up delivery of boilerplate and tests. I wrote the requirements, designed the database and permissions, reviewed every change, and checked behavior through the test suites.',
 }

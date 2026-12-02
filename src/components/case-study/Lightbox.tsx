@@ -21,8 +21,19 @@ const slide = {
 
 function Arrow({ dir }: { dir: 'left' | 'right' }) {
   return (
-    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d={dir === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      viewBox="0 0 24 24"
+      className="size-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <path
+        d={dir === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
@@ -44,7 +55,7 @@ export function Lightbox({ images, index, open, direction, onGo, onClose }: Prop
 
   const img = images[index]
   const btn =
-    'grid size-11 place-items-center rounded-full border border-line bg-bg/70 text-text transition-colors hover:border-cyan hover:text-cyan'
+    'grid size-11 place-items-center rounded-full border border-line bg-bg/70 text-text transition-colors hover:border-text hover:text-accent'
 
   return (
     <Modal open={open} onClose={onClose} label="Project screenshots" className="max-w-6xl">
@@ -63,7 +74,7 @@ export function Lightbox({ images, index, open, direction, onGo, onClose }: Prop
               animate="center"
               exit="exit"
               transition={{ duration: 0.3, ease: ease.outExpo }}
-              className="h-auto max-h-[min(80dvh,calc(92dvh-9rem))] w-auto max-w-full rounded-input object-contain"
+              className="rounded-input h-auto max-h-[min(80dvh,calc(92dvh-9rem))] w-auto max-w-full object-contain"
             />
           </AnimatePresence>
         </div>
@@ -72,7 +83,7 @@ export function Lightbox({ images, index, open, direction, onGo, onClose }: Prop
             <Arrow dir="left" />
           </button>
           <div className="min-w-0 flex-1 text-center">
-            <p className="text-sm text-muted" aria-live="polite">
+            <p className="text-muted text-sm" aria-live="polite">
               {index + 1} of {count}
             </p>
             {img.caption && <p className="mx-auto mt-1 max-w-[68ch] text-sm">{img.caption}</p>}

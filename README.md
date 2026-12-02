@@ -1,6 +1,6 @@
 # Muhammad Nazim Ali — Portfolio
 
-Personal portfolio and case studies of the internal tools I build and maintain at Quixotic Creatives.
+Portfolio of Muhammad Nazim Ali, software developer in Karachi: web apps, internal tools and online stores, with case studies and live demos.
 
 **Live site:** https://nazimali28.github.io/My-Portfolio/
 
@@ -8,17 +8,14 @@ Personal portfolio and case studies of the internal tools I build and maintain a
 
 ## What's inside
 
-- **Case studies** for three production tools:
-  - **[SalesHub](https://github.com/NazimAli28/SalesHub-PHP-Account-Client-Management-System):** a sales CRM with maker-checker approvals, used by about 50 staff.
-  - **[TeamHub](https://github.com/NazimAli28/TeamHub-PHP-Task-Management-System):** a task tracker that scores 12 designers live.
-  - **[OpsBot](https://github.com/NazimAli28/OpsBot-Discord-Reminders-Trello-Orders):** a Discord bot for reminders and Trello order lookups.
-- **Experience timeline**, machine learning coursework and skills
-- **Interactions:** smooth scrolling, scroll-driven animations, a Ctrl+K command menu, and dark and light themes
-- **Accessibility:** works without animations when "reduce motion" is on, supports keyboard navigation, and is checked with axe in both themes
+- **Case studies:** AI Resume Job Matcher, Nazimsfix Fashion (3D storefront), SalesHub, TeamHub and OpsBot
+- **More projects** with live demos, and WordPress / WooCommerce work
+- **Services, experience and skills**, plus a Ctrl+K command menu and light and dark themes
+- **Accessibility:** respects "reduce motion", supports keyboard navigation, and is checked with axe in both themes
 
 ## Tech stack
 
-React 19 · TypeScript · Vite · Tailwind CSS v4 · Motion · Lenis · React Router · cmdk · Playwright
+React 19, TypeScript, Vite, Tailwind CSS v4, Motion, Lenis, React Router, cmdk, Lucide, Playwright
 
 ## Run locally
 
@@ -49,7 +46,7 @@ Then open http://localhost:5173.
 
 Every push to `main` builds the site and publishes it to GitHub Pages through `.github/workflows/deploy.yml`.
 
-The previous version of this portfolio (2023) is kept on the [`old-portfolio`](../../tree/old-portfolio) branch.
+Earlier versions are kept on branches: [`previous-2026`](../../tree/previous-2026) (the first React version) and [`old-portfolio`](../../tree/old-portfolio) (2023).
 
 ## Contact
 

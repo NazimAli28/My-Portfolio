@@ -74,7 +74,11 @@ export function Modal({ open, onClose, label, children, className }: Props) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
         >
-          <div className="absolute inset-0 bg-bg/70 backdrop-blur-md" onClick={onClose} aria-hidden="true" />
+          <div
+            className="bg-bg/70 absolute inset-0 backdrop-blur-md"
+            onClick={onClose}
+            aria-hidden="true"
+          />
           <m.div
             ref={panel}
             role="dialog"
@@ -83,7 +87,7 @@ export function Modal({ open, onClose, label, children, className }: Props) {
             tabIndex={-1}
             data-lenis-prevent
             className={clsx(
-              'glass relative max-h-[92dvh] w-full max-w-5xl overflow-hidden rounded-modal outline-none',
+              'sheet relative max-h-[92dvh] w-full max-w-5xl overflow-hidden rounded-[var(--radius-frame)] outline-none',
               className,
             )}
             initial={{ y: 30, scale: 0.97, opacity: 0 }}
@@ -95,9 +99,16 @@ export function Modal({ open, onClose, label, children, className }: Props) {
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full border border-line bg-bg/70 text-text transition-colors hover:border-cyan hover:text-cyan"
+              className="border-line bg-bg/70 text-text hover:border-text hover:text-accent absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full border transition-colors"
             >
-              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                className="size-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
                 <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
               </svg>
             </button>

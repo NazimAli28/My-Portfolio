@@ -56,14 +56,19 @@ export function MorphOverlay() {
         animate(
           el,
           {
-            transform: [`translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, 'translate(0px, 0px) scale(1, 1)'],
+            transform: [
+              `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`,
+              'translate(0px, 0px) scale(1, 1)',
+            ],
             borderRadius: [`${morph.radius}px`, getComputedStyle(target).borderRadius || '28px'],
           },
           { duration: 0.85, ease: ease.outExpo },
-        ).then(() => {
-          if (target) target.style.opacity = ''
-          return animate(el, { opacity: 0 }, { duration: 0.2 })
-        }).then(() => !cancelled && clearMorph())
+        )
+          .then(() => {
+            if (target) target.style.opacity = ''
+            return animate(el, { opacity: 0 }, { duration: 0.2 })
+          })
+          .then(() => !cancelled && clearMorph())
       })
     }
     requestAnimationFrame(find)

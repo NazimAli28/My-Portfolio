@@ -11,9 +11,9 @@ export function setTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', theme === 'light' ? '#F5F7FA' : '#0B0C10')
+    ?.setAttribute('content', theme === 'light' ? '#F2F4F9' : '#0B0E14')
   try {
-    localStorage.setItem('theme', theme)
+    localStorage.setItem('theme-v2', theme)
   } catch {
     // storage blocked: theme still applies for this visit
   }

@@ -21,8 +21,8 @@ export function Decisions({ decisions }: { decisions: Decision[] }) {
             key={d.title}
             layout="position"
             className={clsx(
-              'rounded-panel border bg-surface transition-colors duration-300',
-              open ? 'border-cyan' : 'border-line hover:border-cyan/60',
+              'bg-surface rounded-[var(--radius-frame)] border transition-colors duration-300',
+              open ? 'border-text' : 'border-line hover:border-text/60',
             )}
           >
             <h3>
@@ -31,13 +31,12 @@ export function Decisions({ decisions }: { decisions: Decision[] }) {
                 aria-expanded={open}
                 aria-controls={`decision-${i}`}
                 onClick={() => setOpenIndex(open ? null : i)}
-                className="flex w-full items-center justify-between gap-4 rounded-panel px-6 py-5 text-left"
-                data-cursor="hover"
+                className="flex w-full items-center justify-between gap-4 rounded-[var(--radius-frame)] px-6 py-5 text-left"
               >
                 <span className="text-xl font-semibold">{d.title}</span>
                 <m.svg
                   viewBox="0 0 24 24"
-                  className={clsx('size-5 shrink-0', open ? 'text-cyan' : 'text-muted')}
+                  className={clsx('size-5 shrink-0', open ? 'text-accent' : 'text-muted')}
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"

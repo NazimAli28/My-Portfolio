@@ -1,11 +1,11 @@
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigationType, useOutlet } from 'react-router'
 import { AnimatePresence } from 'motion/react'
-import { AuroraBg } from '@/components/AuroraBg'
 import { Navbar } from '@/components/Navbar'
-import { ScrollProgress } from '@/components/ScrollProgress'
 import { Footer } from '@/components/Footer'
+import { ScrollProgress } from '@/components/ScrollProgress'
 import { Overlays } from '@/components/Overlays'
+import { PageGlow } from '@/components/PageGlow'
 import { startLenis, stopLenis } from '@/lib/lenis'
 import { applyPendingScroll, savePosition, setPendingScroll } from '@/lib/route-scroll'
 import { clearMorph } from '@/lib/morph'
@@ -55,21 +55,21 @@ export function RootLayout() {
     <>
       <a
         href="#main"
-        className="sr-only z-[70] rounded-full bg-violet px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="bg-accent-fill sr-only z-[70] rounded-full px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
-      <AuroraBg />
+      <PageGlow />
       <ScrollProgress />
       <Navbar />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
         <AnimatePresence mode="wait" initial={false}>
           <Suspense key={location.pathname} fallback={<div className="min-h-dvh" />}>
             <FrozenOutlet />
           </Suspense>
         </AnimatePresence>
       </main>
-      <Footer />
+      {location.pathname !== '/' && <Footer />}
       <Overlays />
     </>
   )

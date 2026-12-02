@@ -1,7 +1,6 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/bricolage-grotesque/standard.css'; /* opsz + wdth + wght axes */
-@import '@fontsource-variable/figtree';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/archivo/wdth.css'; /* wdth 62–125 + wght axes */
 
 /* Theme switch: [data-theme] on <html>, set before paint by the inline script in index.html */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
@@ -10,79 +9,73 @@
 @theme inline {
   --color-bg: var(--c-bg);
   --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
   --color-text: var(--c-text);
   --color-muted: var(--c-muted);
-  --color-violet: var(--c-violet);
-  --color-violet-ink: var(--c-violet-ink);
-  --color-cyan: var(--c-cyan);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-fill: var(--c-accent-fill);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-warm: var(--c-warm);
   --color-line: var(--c-line);
 
-  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
 
-  /* 1.25 type scale */
-  --text-sm: 0.8125rem;
+  --text-sm: 0.875rem;
   --text-base: 1.0625rem;
-  --text-lg: 1.3125rem;
-  --text-xl: 1.625rem;
-  --text-2xl: 2.0625rem;
-  --text-3xl: 2.5625rem;
-  --text-4xl: 3.25rem;
-  --text-5xl: 4.0625rem;
-  --text-hero: clamp(2.75rem, 7vw + 0.5rem, 7rem);
-  /* Giant pinned wordmark, set in Bricolage at font-stretch 75% */
-  --text-wordmark: clamp(4.5rem, 19vw, 20rem);
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.625rem;
+  --text-4xl: 3.5rem;
+  --text-hero: clamp(2.6rem, 5.4vw + 0.4rem, 6rem);
+  --text-mega: clamp(4rem, 14vw, 15rem);
 
-  /* Radius by hierarchy */
-  --radius-panel: 1.75rem;
-  --radius-modal: 1.25rem;
-  --radius-input: 0.75rem;
+  --radius-card: 1.5rem;
+  --radius-frame: 0.875rem;
+  --radius-input: 0.5rem;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* "Cyberpunk Full-Stack" palette */
+/* Midnight + electric blue (default) */
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
-  --c-bg: #0b0c10; /* Deep Void Charcoal */
-  --c-surface: #1f2833; /* Steel Slate: card wrappers, component backgrounds */
-  --c-text: #f5f7fa; /* Cool Cream White */
-  --c-muted: #9aa4b2;
-  --c-violet: #9d4edd; /* Neon Violet: buttons, key metrics */
-  --c-violet-ink: #c08af2; /* violet for text on dark (AA on Steel Slate) */
-  --c-cyan: #00f5ff; /* Electric Cyan: active nav, hover, live states */
-  --c-line: #2a3542;
-  --glass-bg: rgb(31 40 51 / 0.55);
-  --glass-border: rgb(0 245 255 / 0.12);
-  --glass-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.7);
-  --glow-cyan: 0 0 24px rgb(0 245 255 / 0.35);
-  --glow-violet: 0 0 28px rgb(157 78 221 / 0.45);
-  --aurora-a: rgb(157 78 221 / 0.14);
-  --aurora-b: rgb(0 245 255 / 0.07);
-  --noise-opacity: 0.06;
+  --c-bg: #0b0e14;
+  --c-surface: #141a24;
+  --c-raised: #1b2230;
+  --c-text: #e9eaf0;
+  --c-muted: #8e96a8;
+  --c-accent: #4f7cff;
+  --c-accent-fill: #3a62ec; /* button fill: white text passes AA */
+  --c-accent-soft: rgb(79 124 255 / 0.14);
+  --c-accent-ink: #9db5ff; /* small text on accent-soft (AA) */
+  --c-warm: #ffb648;
+  --c-line: #232b3a;
+  --glow: 0 0 0 1px rgb(79 124 255 / 0.35), 0 20px 60px -20px rgb(79 124 255 / 0.45);
+  --frame-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+  --halo: rgb(79 124 255 / 0.18);
 }
 
-/* Light: same hues, darkened to pass AA on the pale background */
+/* Light: same hues, deepened for AA on pale backgrounds */
 [data-theme='light'] {
   color-scheme: light;
-  --c-bg: #f5f7fa;
+  --c-bg: #f2f4f9;
   --c-surface: #ffffff;
-  --c-text: #0b0c10;
-  --c-muted: #4f5b6b;
-  --c-violet: #7b2cbf;
-  --c-violet-ink: #7b2cbf;
-  --c-cyan: #00737a;
-  --c-line: #d9dee6;
-  --glass-bg: rgb(255 255 255 / 0.62);
-  --glass-border: rgb(11 12 16 / 0.08);
-  --glass-shadow: 0 10px 40px -16px rgb(31 40 51 / 0.25);
-  --glow-cyan: 0 0 0 transparent;
-  --glow-violet: 0 0 0 transparent;
-  --aurora-a: rgb(123 44 191 / 0.09);
-  --aurora-b: rgb(0 115 122 / 0.06);
-  --noise-opacity: 0.035;
+  --c-raised: #e8ecf4;
+  --c-text: #0b0e14;
+  --c-muted: #4e5668;
+  --c-accent: #2b59f0;
+  --c-accent-fill: #2b59f0;
+  --c-accent-soft: rgb(43 89 240 / 0.1);
+  --c-accent-ink: #1d44c4;
+  --c-warm: #9a5b00;
+  --c-line: #d7dce6;
+  --glow: 0 0 0 1px rgb(43 89 240 / 0.3), 0 20px 50px -24px rgb(43 89 240 / 0.35);
+  --frame-shadow: 0 30px 70px -34px rgb(11 14 20 / 0.35);
+  --halo: rgb(43 89 240 / 0.12);
 }
 
 @layer base {
@@ -91,140 +84,95 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-bg font-sans text-base text-text antialiased;
+    @apply bg-bg text-text font-sans text-base antialiased;
     line-height: 1.6;
     min-height: 100dvh;
   }
   h1,
   h2,
-  h3,
-  h4 {
+  h3 {
     @apply font-display text-text;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.035em;
+    line-height: 1;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--c-violet);
+    background: var(--c-accent);
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid var(--c-violet);
+    outline: 2px solid var(--c-accent);
     outline-offset: 3px;
     border-radius: 4px;
   }
 }
 
 @layer components {
-  /* Glass: floating layers only (nav, palette, modals) */
-  .glass {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
-  }
   .measure {
-    max-width: 68ch;
+    max-width: 66ch;
   }
   .container-page {
-    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8;
   }
-  /* Giant condensed wordmark: hero background layer, preloader, pinned showcase */
-  .wordmark {
+  /* Expanded display type for oversized words (pinned work intro, contact) */
+  .mega {
     font-family: var(--font-display);
-    font-size: var(--text-wordmark);
+    font-size: var(--text-mega);
     font-weight: 800;
-    font-stretch: 75%;
-    line-height: 0.82;
-    letter-spacing: -0.005em;
-    text-transform: uppercase;
+    font-stretch: 125%;
+    letter-spacing: -0.05em;
+    line-height: 0.86;
   }
-  /* Neon glows: dark theme only (tokens are transparent in light) */
-  .glow-cyan {
-    box-shadow: var(--glow-cyan);
+  .frame {
+    overflow: hidden;
+    border-radius: var(--radius-frame);
+    border: 1px solid var(--c-line);
+    background: var(--c-surface);
+    box-shadow: var(--frame-shadow);
   }
-  .glow-violet {
-    box-shadow: var(--glow-violet);
+  .card {
+    border-radius: var(--radius-card);
+    border: 1px solid var(--c-line);
+    background: var(--c-surface);
   }
-}
-
-/* Aurora: slow, low-contrast, behind content (components/AuroraBg.tsx) */
-.aurora {
-  position: fixed;
-  inset: -20vmax;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40vmax 30vmax at 20% 15%, var(--aurora-a), transparent 70%),
-    radial-gradient(35vmax 28vmax at 85% 30%, var(--aurora-b), transparent 70%),
-    radial-gradient(30vmax 25vmax at 55% 90%, var(--aurora-a), transparent 70%);
-  animation: aurora-drift 40s ease-in-out infinite alternate;
-}
-.noise {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: var(--noise-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@keyframes aurora-drift {
-  to {
-    transform: translate3d(4vmax, -3vmax, 0) rotate(6deg) scale(1.08);
+  /* Floating layers: navbar, command menu, lightbox, mobile menu */
+  .sheet {
+    background: color-mix(in srgb, var(--c-bg) 78%, transparent);
+    border: 1px solid var(--c-line);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .link {
+    @apply text-text decoration-line hover:text-accent hover:decoration-accent font-medium underline decoration-1 underline-offset-4 transition-colors;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .aurora {
-    animation: none;
-  }
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-  }
+/* Halo behind the hero and contact: one soft light source, not decoration everywhere */
+.halo {
+  background: radial-gradient(60% 50% at 70% 40%, var(--halo), transparent 70%);
 }
 
-/* sections: stats/marquee/bento */
 @keyframes marquee-x {
   to {
     transform: translate3d(-50%, 0, 0);
   }
 }
-@keyframes marquee-x-rev {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-@keyframes conic-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 .marquee-track {
-  animation: marquee-x var(--marquee-dur, 60s) linear infinite;
-  will-change: transform;
+  animation: marquee-x var(--marquee-dur, 40s) linear infinite;
 }
-.marquee-track-rev {
-  animation-name: marquee-x-rev;
-}
-.conic-spin::before {
-  content: '';
-  position: absolute;
-  inset: -100%;
-  background: conic-gradient(from 0deg, var(--c-violet), var(--c-cyan), var(--c-violet));
-  animation: conic-spin 8s linear infinite;
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
-  .conic-spin::before {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
     animation-play-state: paused;
   }
 }

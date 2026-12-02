@@ -1,69 +1,58 @@
 import { Link } from 'react-router'
-import { m } from 'motion/react'
-import { Button } from '@/components/ui/Button'
-import { SplitText } from '@/components/motion/SplitText'
-import { ease } from '@/lib/motion-presets'
+import { ArrowLeft } from 'lucide-react'
+import { ExternalLink } from '@/components/ui/ExternalLink'
 import type { Project } from '@/types/content'
 
-/**
- * Case-study header. The cover sits in the first screen and carries
- * data-morph-target so the home card's cover can fly into it (lib/morph.ts).
- */
+/** Case-study header: title, brief, live link, facts, then the cover full width. */
 export function CaseHero({ project }: { project: Project }) {
   const { slug, title, tagline, cover, links } = project
   const meta = [
     { label: 'Role', value: project.role },
     { label: 'Type', value: project.type },
     { label: 'Year', value: project.year },
+    { label: 'Stack', value: project.stack.join(', ') },
   ]
 
   return (
-    <header className="relative pt-28 pb-12 sm:pt-32 sm:pb-16">
-      <div className="pointer-events-none absolute inset-x-0 top-20 -z-10 overflow-hidden" aria-hidden="true">
-        <p className="wordmark whitespace-nowrap text-violet/[0.07] select-none">{title}</p>
-      </div>
-
+    <header className="pt-28 pb-12 sm:pt-32">
       <div className="container-page">
         <Link
           to="/#work"
-          className="inline-flex items-center gap-2 text-base text-muted transition-colors hover:text-cyan"
+          className="text-muted hover:text-text inline-flex items-center gap-2 text-[0.9375rem] transition-colors"
         >
-          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <ArrowLeft className="size-4" aria-hidden="true" />
           All projects
         </Link>
 
-        <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
-          <div>
-            <h1 tabIndex={-1} className="font-display text-5xl font-semibold outline-none sm:text-7xl">
-              <SplitText text={title} by="char" delay={0.2} />
+        <div className="mt-10 grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h1 tabIndex={-1} className="text-5xl outline-none sm:text-7xl">
+              {title}
             </h1>
-            <m.p
-              className="measure mt-5 text-xl text-muted"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.45, ease: ease.outExpo }}
-            >
-              {tagline}
-            </m.p>
-            <m.div
-              className="mt-8 flex flex-wrap gap-3"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6, ease: ease.outExpo }}
-            >
-              <Button href={links.github} target="_blank" rel="noopener noreferrer">
-                View code on GitHub
-              </Button>
-              {links.live && (
-                <Button variant="ghost" href={links.live} target="_blank" rel="noopener noreferrer">
-                  Try the live demo
-                </Button>
+            <p className="measure mt-6 text-xl">{tagline}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+              {links.live ? (
+                <ExternalLink href={links.live}>
+                  {links.liveLabel ?? 'Open the live demo'}
+                </ExternalLink>
+              ) : (
+                <span className="text-muted">Internal tool. Screenshots below.</span>
               )}
-            </m.div>
+              <span className="text-muted text-sm">Code available on request.</span>
+            </div>
+            {links.liveNote && <p className="text-muted mt-2 text-sm">{links.liveNote}</p>}
           </div>
+          <dl className="border-line grid content-start gap-5 border-t pt-6 lg:col-span-4 lg:col-start-9 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+            {meta.map((item) => (
+              <div key={item.label}>
+                <dt className="text-muted text-sm">{item.label}</dt>
+                <dd className="mt-1">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
+        <div className="frame mt-14 shadow-[var(--glow)]">
           <img
             data-morph-target={slug}
             src={cover.src}
@@ -72,31 +61,9 @@ export function CaseHero({ project }: { project: Project }) {
             height={cover.h}
             fetchPriority="high"
             decoding="async"
-            style={{ aspectRatio: `${cover.w} / ${cover.h}` }}
-            className="h-auto w-full rounded-panel border border-line bg-surface object-cover object-top shadow-2xl"
+            className="h-auto w-full"
           />
         </div>
-
-        <dl className="mt-12 grid gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_0.6fr]">
-          {meta.map((item) => (
-            <div key={item.label}>
-              <dt className="text-sm text-muted">{item.label}</dt>
-              <dd className="mt-1">{item.value}</dd>
-            </div>
-          ))}
-          <div className="sm:col-span-2 lg:col-span-3">
-            <dt className="text-sm text-muted">Stack</dt>
-            <dd className="mt-2">
-              <ul className="flex flex-wrap gap-2">
-                {project.stack.map((s) => (
-                  <li key={s} className="rounded-full border border-line bg-surface/40 px-3 py-1 text-sm">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        </dl>
       </div>
     </header>
   )

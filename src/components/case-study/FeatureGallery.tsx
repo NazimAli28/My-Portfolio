@@ -19,17 +19,17 @@ export function FeatureGallery({ features, gallery }: { features: Feature[]; gal
         {features.map((f) => (
           <li
             key={f.title}
-            className="rounded-panel border border-line bg-surface p-6 transition-[border-color,box-shadow] duration-300 hover:border-cyan hover:shadow-[var(--glow-cyan)]"
+            className="border-line bg-surface hover:border-text rounded-[var(--radius-frame)] border p-6 transition-[border-color,box-shadow] duration-300"
           >
-            <h3 className="text-xl font-semibold">{f.title}</h3>
-            <p className="mt-2 text-muted">{f.body}</p>
+            <h3 className="font-sans text-xl font-semibold tracking-normal">{f.title}</h3>
+            <p className="text-muted mt-2">{f.body}</p>
           </li>
         ))}
       </ul>
 
       {gallery.length > 0 && (
         <>
-          <h3 className="mt-16 text-2xl font-semibold">Screens</h3>
+          <h3 className="mt-16 font-sans text-2xl font-semibold tracking-normal">Screens</h3>
           <ul className="mt-6 columns-1 gap-4 sm:columns-2 lg:columns-3">
             {gallery.map((img, i) => (
               <li key={img.src} className="mb-4 break-inside-avoid">
@@ -42,7 +42,6 @@ export function FeatureGallery({ features, gallery }: { features: Feature[]; gal
                   }}
                   aria-label={`Open screenshot ${i + 1} of ${gallery.length}: ${img.caption ?? img.alt}`}
                   className="group block w-full cursor-zoom-in text-left"
-                  data-cursor="hover"
                 >
                   <img
                     src={img.thumb}
@@ -52,14 +51,23 @@ export function FeatureGallery({ features, gallery }: { features: Feature[]; gal
                     loading="lazy"
                     decoding="async"
                     style={{ aspectRatio: `${img.w} / ${img.h}` }}
-                    className="h-auto w-full rounded-input border border-line bg-surface object-cover transition-[border-color,box-shadow] duration-300 group-hover:border-cyan group-hover:shadow-[var(--glow-cyan)]"
+                    className="rounded-input border-line bg-surface group-hover:border-text h-auto w-full border object-cover transition-[border-color,box-shadow] duration-300"
                   />
-                  {img.caption && <span className="mt-2 block text-sm text-muted">{img.caption}</span>}
+                  {img.caption && (
+                    <span className="text-muted mt-2 block text-sm">{img.caption}</span>
+                  )}
                 </button>
               </li>
             ))}
           </ul>
-          <Lightbox images={gallery} index={index} open={open} direction={direction} onGo={go} onClose={close} />
+          <Lightbox
+            images={gallery}
+            index={index}
+            open={open}
+            direction={direction}
+            onGo={go}
+            onClose={close}
+          />
         </>
       )}
     </div>

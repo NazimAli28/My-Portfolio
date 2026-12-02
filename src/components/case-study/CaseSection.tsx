@@ -1,13 +1,21 @@
 import type { ReactNode } from 'react'
 
-/** Two-column section: sticky name on the left, content on the right (stacked on mobile). */
-export function CaseSection({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
+/** Two-column section: name on the left, content on the right (stacked on mobile). */
+export function CaseSection({
+  title,
+  id,
+  children,
+}: {
+  title: string
+  id?: string
+  children: ReactNode
+}) {
   return (
-    <section id={id} className="container-page grid gap-6 py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-12 md:py-20">
-      <div className="md:self-start md:sticky md:top-28">
-        <h2 className="text-3xl font-semibold">{title}</h2>
+    <section id={id} className="container-page grid gap-6 py-14 md:grid-cols-12 md:gap-10 md:py-20">
+      <div className="md:sticky md:top-24 md:col-span-4 md:self-start">
+        <h2 className="text-3xl sm:text-4xl">{title}</h2>
       </div>
-      <div className="min-w-0">{children}</div>
+      <div className="min-w-0 md:col-span-8">{children}</div>
     </section>
   )
 }
@@ -24,11 +32,10 @@ export function Paragraphs({ items }: { items: string[] }) {
 
 export function MarkerList({ items }: { items: string[] }) {
   return (
-    <ul className="measure space-y-4 text-lg">
+    <ul className="measure marker:text-muted list-disc space-y-3 pl-5 text-lg">
       {items.map((item) => (
-        <li key={item} className="flex gap-4">
-          <span className="mt-[0.7em] size-2 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
-          <span>{item}</span>
+        <li key={item} className="pl-1">
+          {item}
         </li>
       ))}
     </ul>

@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
+  // The 3D hero renders in software in headless Chromium; too many workers starve each other
+  workers: 3,
   retries: 0,
   timeout: 60_000,
   reporter: [['list']],

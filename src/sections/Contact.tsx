@@ -1,88 +1,52 @@
-import { useRef } from 'react'
-import { m, useScroll, useTransform } from 'motion/react'
-import { SplitText } from '@/components/motion/SplitText'
 import { Button } from '@/components/ui/Button'
+import { ExternalLink } from '@/components/ui/ExternalLink'
 import { profile } from '@/content/profile'
 import { useCopy } from '@/hooks/useCopy'
-
-const linkCls =
-  'underline decoration-line underline-offset-4 transition-colors hover:text-cyan hover:decoration-cyan'
+import { Block } from './home/Block'
 
 export function Contact() {
-  const ref = useRef<HTMLElement>(null)
   const { copied, copy } = useCopy()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-12%', '12%'])
 
   return (
-    <section
-      ref={ref}
-      id="contact"
-      aria-labelledby="contact-title"
-      className="relative overflow-hidden py-28 sm:py-40"
-    >
-      <m.div
-        aria-hidden="true"
-        style={{ y }}
-        className="pointer-events-none absolute inset-x-0 top-1/2 -z-0 -translate-y-1/2 text-center select-none"
+    <Block id="contact" title="Contact">
+      <p
+        className="font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-none font-bold tracking-[-0.035em]"
+        style={{ fontStretch: '112%' }}
       >
-        <span className="wordmark block text-violet/[0.06]">Nazim</span>
-      </m.div>
-
-      <div className="container-page relative">
-        <h2 id="contact-title" className="font-display text-5xl font-semibold sm:text-7xl">
-          <SplitText text="Let's build something your team will use." inView />
-        </h2>
-        <p className="measure mt-6 text-lg text-muted">{profile.availability}.</p>
-
-        <p className="mt-10 font-display text-2xl font-semibold break-all select-all sm:text-4xl">
-          {profile.email}
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Button onClick={() => void copy(profile.email)}>
-            {copied ? (
-              <>
-                <svg viewBox="0 0 24 24" className="size-4 text-cyan" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Email copied
-              </>
-            ) : (
-              'Copy email'
-            )}
-          </Button>
-          <Button variant="ghost" href={`mailto:${profile.email}`}>
-            Email me
-          </Button>
-          <Button variant="ghost" href={profile.resume} download>
-            Download resume
-          </Button>
-          <span aria-live="polite" className="sr-only">
-            {copied ? 'Email address copied to clipboard' : ''}
-          </span>
-        </div>
-
-        <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-lg">
-          <li>
-            <a href={profile.phoneHref} className={linkCls}>
-              {profile.phone}
-            </a>
-          </li>
-          <li>
-            <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" className={linkCls}>
-              LinkedIn
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li>
-            <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" className={linkCls}>
-              GitHub
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-        </ul>
+        Let's build yours.
+      </p>
+      <p className="text-muted mt-5">
+        Have a project, or a role in mind? Tell me what your team does today and where it gets
+        stuck. I usually reply within a day.
+      </p>
+      <a
+        href={`mailto:${profile.email}`}
+        className="font-display decoration-accent hover:text-accent mt-6 inline-block text-[clamp(1.25rem,2.4vw,1.75rem)] font-bold break-all underline decoration-2 underline-offset-[0.2em] transition-colors"
+      >
+        {profile.email}
+      </a>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <Button href={`mailto:${profile.email}`}>Email me</Button>
+        <Button variant="secondary" onClick={() => copy(profile.email)}>
+          {copied ? 'Copied' : 'Copy email'}
+        </Button>
       </div>
-    </section>
+      <span className="sr-only" role="status">
+        {copied ? 'Email address copied' : ''}
+      </span>
+      <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+        <li>
+          <a href={profile.phoneHref} className="link">
+            {profile.phone}
+          </a>
+        </li>
+        <li>
+          <ExternalLink href={profile.socials.linkedin}>LinkedIn</ExternalLink>
+        </li>
+        <li>
+          <ExternalLink href={profile.socials.github}>GitHub</ExternalLink>
+        </li>
+      </ul>
+    </Block>
   )
 }

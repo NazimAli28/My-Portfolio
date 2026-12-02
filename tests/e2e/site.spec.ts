@@ -1,13 +1,12 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-const projects = ['saleshub', 'teamhub', 'opsbot']
+const projects = ['resume-matcher', 'fashion', 'saleshub', 'teamhub', 'opsbot']
 
-/** Skip the once-per-session preloader unless a test wants it. */
-async function skipPreloader(page: Page, theme: 'dark' | 'light' = 'dark') {
+/** Pin the theme before the page loads. */
+async function setup(page: Page, theme: 'dark' | 'light' = 'dark') {
   await page.addInitScript((t) => {
-    sessionStorage.setItem('preloaded', '1')
-    if (!localStorage.getItem('theme')) localStorage.setItem('theme', t)
+    if (!localStorage.getItem('theme-v2')) localStorage.setItem('theme-v2', t)
   }, theme)
 }
 
@@ -38,10 +37,10 @@ test.describe('home', () => {
   test('renders hero, sections and no console errors', async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
-    await skipPreloader(page)
+    await setup(page)
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('I build the tools that run the business.')
-    for (const id of ['about', 'work', 'experience', 'learning', 'wordpress', 'contact']) {
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Muhammad Nazim Ali')
+    for (const id of ['about', 'work', 'services', 'experience', 'contact']) {
       await expect(page.locator(`#${id}`)).toBeAttached()
     }
     await noHorizontalOverflow(page)
@@ -49,12 +48,17 @@ test.describe('home', () => {
     expect(errors).toEqual([])
   })
 
-  test('preloader shows once per session', async ({ page }) => {
+  test('projects link to live demos, never to private repos', async ({ page }) => {
+    await setup(page)
     await page.goto('/')
-    await expect(page.getByText('000').or(page.locator('text=/^\\d{3}$/')).first()).toBeAttached()
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 5000 })
-    await page.reload()
-    await expect(page.locator('.fixed.z-\\[100\\]')).toHaveCount(0)
+    for (const name of ['Marketing Co-Pilot', 'MDCAT prep platform']) {
+      await expect(page.getByRole('link', { name: new RegExp(name) })).toHaveAttribute(
+        'target',
+        '_blank',
+      )
+    }
+    const repoLinks = await page.locator('a[href*="github.com/NazimAli28/"]').count()
+    expect(repoLinks).toBe(0)
   })
 
   test('resume PDF is served', async ({ request }) => {
@@ -67,39 +71,53 @@ test.describe('home', () => {
 test.describe('navigation', () => {
   test('desktop nav scrolls to sections', async ({ page, isMobile }) => {
     test.skip(isMobile, 'desktop nav only')
-    await skipPreloader(page)
+    await setup(page)
     await page.goto('/')
-    await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Contact' }).click()
-    await expect.poll(async () => page.evaluate(() => document.getElementById('contact')!.getBoundingClientRect().top)).toBeLessThan(200)
+    await page
+      .getByRole('navigation', { name: 'Sections' })
+      .getByRole('link', { name: 'Contact' })
+      .click()
+    await expect
+      .poll(async () =>
+        page.evaluate(() => document.getElementById('contact')!.getBoundingClientRect().top),
+      )
+      .toBeLessThan(200)
   })
 
   test('mobile menu opens and navigates', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile only')
-    await skipPreloader(page)
+    await setup(page)
     await page.goto('/')
     await page.getByRole('button', { name: 'Menu' }).click()
-    await page.getByRole('navigation', { name: 'Mobile' }).getByRole('link', { name: 'Experience' }).click()
+    await page
+      .getByRole('navigation', { name: 'Mobile' })
+      .getByRole('link', { name: 'About' })
+      .click()
     await expect(page.locator('#mobile-menu')).toHaveCount(0)
-    await expect.poll(async () => page.evaluate(() => document.getElementById('experience')!.getBoundingClientRect().top)).toBeLessThan(200)
+    await expect
+      .poll(async () =>
+        page.evaluate(() => document.getElementById('about')!.getBoundingClientRect().top),
+      )
+      .toBeLessThan(200)
   })
 
   test('project card opens case study and back restores scroll', async ({ page }) => {
-    await skipPreloader(page)
+    await setup(page)
     await page.goto('/')
-    const card = page.getByRole('link', { name: 'TeamHub: read the case study' })
+    const card = page.locator('#work').getByRole('link', { name: 'SalesHub', exact: true })
     await card.scrollIntoViewIfNeeded()
     const before = await page.evaluate(() => window.scrollY)
     await card.click()
-    await expect(page).toHaveURL(/\/projects\/teamhub$/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('TeamHub')
-    await expect(page).toHaveTitle(/TeamHub/)
+    await expect(page).toHaveURL(/\/projects\/saleshub$/)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('SalesHub')
+    await expect(page).toHaveTitle(/SalesHub/)
     await page.goBack()
     await expect(page).toHaveURL(/\/$/)
     await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 400)
   })
 
   test('unknown routes show the 404 page', async ({ page }) => {
-    await skipPreloader(page)
+    await setup(page)
     await page.goto('/nope')
     await expect(page.getByRole('heading', { level: 1 })).toContainText("doesn't exist")
     await page.goto('/projects/nope')
@@ -110,17 +128,17 @@ test.describe('navigation', () => {
 test.describe('case studies', () => {
   for (const slug of projects) {
     test(`${slug} renders with working images`, async ({ page }) => {
-      await skipPreloader(page)
+      await setup(page)
       await page.goto(`/projects/${slug}`)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-      await expect(page.getByRole('link', { name: 'View code on GitHub' })).toHaveAttribute('href', /github\.com\/NazimAli28/)
+      expect(await page.locator('a[href*="github.com/NazimAli28/"]').count()).toBe(0)
       await noHorizontalOverflow(page)
       await allImagesLoad(page)
     })
   }
 
   test('gallery lightbox opens and closes with Escape', async ({ page }) => {
-    await skipPreloader(page)
+    await setup(page)
     await page.goto('/projects/saleshub')
     const thumb = page.locator('main button:has(img)').first()
     await thumb.scrollIntoViewIfNeeded()
@@ -134,7 +152,7 @@ test.describe('case studies', () => {
 test.describe('command palette', () => {
   test('Ctrl+K opens and jumps to a case study', async ({ page, isMobile }) => {
     test.skip(isMobile, 'keyboard shortcut is a desktop feature')
-    await skipPreloader(page)
+    await setup(page)
     await page.goto('/')
     await page.keyboard.press('Control+k')
     await expect(page.getByRole('dialog', { name: 'Command menu' })).toBeVisible()
@@ -146,7 +164,7 @@ test.describe('command palette', () => {
 
 test.describe('theme + motion preferences', () => {
   test('theme toggle switches and persists', async ({ page }) => {
-    await skipPreloader(page)
+    await setup(page)
     await page.goto('/')
     await page.getByRole('button', { name: 'Switch to light theme' }).click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
@@ -154,30 +172,33 @@ test.describe('theme + motion preferences', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   })
 
-  test('reduced motion: no preloader, no cursor follower', async ({ browser }) => {
+  test('reduced motion: page renders fully', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' })
     const page = await ctx.newPage()
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page.locator('.fixed.z-\\[100\\]')).toHaveCount(0)
-    await expect(page.locator('.fixed.z-\\[95\\]')).toHaveCount(0)
+    await expect(page.locator('#work')).toBeAttached()
     await ctx.close()
   })
 })
 
 test.describe('accessibility (axe)', () => {
   for (const theme of ['dark', 'light'] as const) {
-    for (const path of ['/', '/projects/saleshub']) {
+    for (const path of ['/', '/projects/fashion', '/projects/saleshub']) {
       test(`${path} has no serious violations (${theme})`, async ({ page }) => {
-        await skipPreloader(page, theme)
+        await setup(page, theme)
         await page.goto(path)
         await page.waitForTimeout(2500)
-        const results = await new AxeBuilder({ page })
-          .exclude('[aria-hidden="true"]')
-          .analyze()
+        const results = await new AxeBuilder({ page }).exclude('[aria-hidden="true"]').analyze()
         const serious = results.violations
           .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-          .map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`)
+          .map(
+            (v) =>
+              `${v.id}: ${v.nodes
+                .slice(0, 3)
+                .map((n) => n.target.join(' '))
+                .join(' | ')}`,
+          )
         expect(serious).toEqual([])
       })
     }

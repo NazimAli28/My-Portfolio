@@ -12,9 +12,9 @@ function Connector() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto h-8 w-px shrink-0 border-l border-dashed border-cyan/50 md:mx-0 md:h-px md:w-8 md:self-center md:border-t md:border-l-0"
+      className="border-line relative mx-auto h-8 w-px shrink-0 border-l border-dashed md:mx-0 md:h-px md:w-8 md:self-center md:border-t md:border-l-0"
     >
-      <span className="arch-dot absolute top-0 left-0 size-2 -translate-x-1/2 rounded-full bg-cyan shadow-[var(--glow-cyan)] md:-translate-x-0 md:-translate-y-1/2" />
+      <span className="arch-dot bg-accent absolute top-0 left-0 size-2 -translate-x-1/2 rounded-full md:-translate-x-0 md:-translate-y-1/2" />
     </div>
   )
 }
@@ -29,18 +29,18 @@ export function ArchitectureDiagram({ architecture }: { architecture: Architectu
         {layers.map((layer, i) => (
           <li key={layer.name} className="flex min-w-0 flex-col md:flex-1 md:flex-row">
             <div className="min-w-0 flex-1">
-              <h3 className="mb-3 text-lg font-semibold">{layer.name}</h3>
+              <h3 className="mb-3 font-sans text-lg font-semibold tracking-normal">{layer.name}</h3>
               <ul className="space-y-3">
                 {layer.nodes.map((n) => (
-                  <li key={n.id} className="rounded-input border border-line bg-surface p-3">
+                  <li key={n.id} className="rounded-input border-line bg-surface border p-3">
                     <p className="font-bold">{n.label}</p>
-                    {n.detail && <p className="mt-1 text-sm text-muted">{n.detail}</p>}
+                    {n.detail && <p className="text-muted mt-1 text-sm">{n.detail}</p>}
                   </li>
                 ))}
               </ul>
             </div>
             {i < layers.length - 1 && (
-              <div className="py-1 md:px-1 md:py-0 md:pt-10 md:flex md:items-start">
+              <div className="py-1 md:flex md:items-start md:px-1 md:py-0 md:pt-10">
                 <Connector />
               </div>
             )}

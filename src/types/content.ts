@@ -10,6 +10,8 @@ export interface Profile {
   shortName: string
   role: string
   headline: string
+  /** One or two sentences under the hero headline */
+  pitch: string
   intro: string
   location: string
   timeZone: string
@@ -18,6 +20,8 @@ export interface Profile {
   phoneHref: string
   availability: string
   resume: string
+  /** Portrait shown beside the name (optional) */
+  photo?: string
   socials: { github: string; linkedin: string }
 }
 
@@ -100,7 +104,7 @@ export interface ProjectVersion {
 }
 
 export interface Project {
-  slug: 'saleshub' | 'teamhub' | 'opsbot'
+  slug: 'resume-matcher' | 'fashion' | 'saleshub' | 'teamhub' | 'opsbot'
   title: string
   tagline: string
   /** One-line outcome shown on cards */
@@ -109,7 +113,10 @@ export interface Project {
   role: string
   type: string
   stack: string[]
-  links: { github: string; live?: string }
+  /** All repos are private: live demos only */
+  links: { live?: string; liveLabel?: string; liveNote?: string }
+  /** Shown large in Selected work */
+  featured: boolean
   cover: Image
   stats: Stat[]
   problem: string[]
@@ -121,10 +128,7 @@ export interface Project {
   decisions: Decision[]
   results: string[]
   lessons: string[]
-  aiNote: string
   versions?: ProjectVersion[]
-  /** Accent used for the card glow + case-study highlights */
-  accent: 'cyan' | 'violet'
 }
 
 export interface WPSite {
@@ -139,4 +143,18 @@ export interface WPSite {
   stack: string[]
   year: string
   placeholder: boolean
+}
+
+/** Smaller project shown as a card with a live demo link (no case-study page) */
+export interface SideProject {
+  slug: string
+  title: string
+  type: string
+  summary: string
+  points: string[]
+  stack: string[]
+  year: string
+  live: string
+  note?: string
+  cover: Image
 }

@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Preloader } from '@/components/Preloader'
 import { MorphOverlay } from '@/components/MorphOverlay'
-import { Cursor } from '@/components/Cursor'
 import { PALETTE_OPEN } from '@/lib/events'
 
 // cmdk + the palette load on first use (Ctrl/Cmd+K or the Search button), not on page load
-const CommandPalette = lazy(() => import('@/components/CommandPalette').then((m) => ({ default: m.CommandPalette })))
+const CommandPalette = lazy(() =>
+  import('@/components/CommandPalette').then((m) => ({ default: m.CommandPalette })),
+)
 
 /** Global floating layers mounted once in RootLayout. */
 export function Overlays() {
@@ -36,8 +36,6 @@ export function Overlays() {
           <CommandPalette defaultOpen />
         </Suspense>
       )}
-      <Cursor />
-      <Preloader />
     </>
   )
 }
