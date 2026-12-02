@@ -18,7 +18,11 @@ export const teamhub: Project = {
   role: 'Designer and developer (requirements, database design, review), built with AI coding assistants',
   type: 'Task tracking and performance scoring for a design team',
   stack: ['PHP', 'MySQL / MariaDB', 'mysqli', 'JavaScript', 'Chart.js', 'Apache (XAMPP)'],
-  links: {},
+  links: {
+    live: 'https://nazimsfix-teamhub.vercel.app/',
+    liveNote:
+      'One-click demo accounts for a studio manager and a designer. Sample data only; changes stay in your browser.',
+  },
   featured: false,
   cover: img(
     'admin-dashboard',

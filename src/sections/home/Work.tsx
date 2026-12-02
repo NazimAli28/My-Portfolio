@@ -124,7 +124,10 @@ function moreItems(): Item[] {
         summary: p.outcome,
         cover: p.cover,
         caseStudy: `/projects/${p.slug}`,
-        note: 'Internal tool in daily use.',
+        live: p.links.live,
+        note: p.links.live
+          ? 'Internal tool in daily use. Public demo with sample data.'
+          : 'Internal tool in daily use.',
         stack: p.stack.slice(0, 4),
       })),
     ...wordpressSites.map((w) => ({
@@ -195,6 +198,17 @@ function Compact({ item: it }: { item: Item }) {
           {it.caseStudy ? 'Read the case study. ' : it.live ? 'Opens the live demo. ' : ''}
           {it.note}
         </p>
+        {it.caseStudy && it.live && (
+          <a
+            href={it.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link relative z-10 mt-2 inline-block text-sm"
+          >
+            Open the live demo
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
         <Chips items={it.stack} />
       </div>
     </article>
