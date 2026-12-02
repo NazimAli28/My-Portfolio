@@ -14,10 +14,18 @@ export const teamhub: Project = {
   title: 'TeamHub',
   tagline: 'A task tracker that scores a design team on speed, automatically.',
   outcome: 'Replaced manual order tracking and points counting for 12 designers.',
-  year: '2024',
+  year: '2024–2026',
   role: 'Designer and developer (requirements, database design, review), built with AI coding assistants',
   type: 'Task tracking and performance scoring for a design team',
-  stack: ['PHP', 'MySQL / MariaDB', 'mysqli', 'JavaScript', 'Chart.js', 'Apache (XAMPP)'],
+  stack: [
+    'Next.js',
+    'React',
+    'TypeScript',
+    'Tailwind CSS',
+    'Zustand',
+    'Recharts',
+    'PHP and MySQL (v1)',
+  ],
   links: {
     live: 'https://nazimsfix-teamhub.vercel.app/',
     liveNote:
@@ -25,9 +33,9 @@ export const teamhub: Project = {
   },
   featured: false,
   cover: img(
-    'admin-dashboard',
-    'TeamHub admin dashboard with a form to assign a task to a designer',
-    'Admin dashboard: assign a task with work type, amount and allotted time.',
+    'dashboard',
+    'TeamHub studio manager dashboard with team totals and every job on the clock with its countdown bar',
+    "Manager dashboard: today's totals and every job on the clock.",
   ),
   stats: [
     { value: 12, label: 'Designers tracked' },
@@ -77,42 +85,79 @@ export const teamhub: Project = {
   ],
   gallery: [
     img(
-      'records',
-      'Task records table with live countdown timers and pause and resume buttons',
-      'Task records: live timers, pause and resume, filters by designer, date and work.',
+      'tasks',
+      'Tasks page listing running jobs with countdown bars and pause, resume and complete buttons',
+      'Tasks: running jobs with live countdowns, pause, resume and complete, plus CSV export.',
     ),
     img(
-      'employees-overview',
-      'Employee overview table showing completion rate and points for each designer',
-      'Employee overview: completion rate, allotted versus gained points, last activity.',
+      'task-detail',
+      'Task detail page with allotted and elapsed time, job details and an activity history',
+      'Task detail: time used, points, job details and a full activity history.',
     ),
     img(
-      'employee-detail',
-      'Per-employee analytics page with charts and a date range filter',
-      'Employee detail: performance charts with date-range filters.',
+      'team',
+      'Team table with tasks, on-time rate, points, bonus and efficiency for each designer',
+      "Team: each designer's tasks, on-time rate, points and efficiency, sortable by column.",
     ),
     img(
-      'manage-employees',
-      'Manage employees page with a list of designers and edit controls',
-      'Manage employees: add, edit and remove accounts, including profile pictures.',
+      'team-member',
+      'Designer profile with points by day chart and work mix breakdown',
+      'Designer profile: points by day, work mix and recent tasks.',
     ),
     img(
-      'employee-dashboard',
-      'Employee dashboard with today and monthly stats and weekly charts',
-      'Employee dashboard: today and this month, with weekly and monthly charts.',
+      'bonuses',
+      "Bonus points form with designer, points and reason, next to this month's bonus totals",
+      'Bonus points: reward client praise, rush jobs or extra effort, with a written reason.',
     ),
     img(
-      'employee-tasks',
-      'Employee task list grouped by today, last 7 days and older, with timers',
-      'My tasks: grouped by date, with live timers and a complete button.',
+      'reports-dark',
+      'Reports page in dark mode with studio totals and a points over time bar chart',
+      'Reports in dark mode: points over time, top performers and on-time rate, with CSV export.',
     ),
     img(
-      'progress-display',
-      'Full-screen leaderboard ranking designers by points for an office TV',
-      'Progress display: daily and monthly leaderboard built for a wall-mounted TV.',
-      1600,
-      900,
+      'tv-board',
+      'Full-screen TV leaderboard ranking designers by points today',
+      'TV leaderboard: a full-screen board for the studio wall, today and this month.',
     ),
+    img(
+      'designer-dashboard',
+      'Designer dashboard with current job, points today and this month, and a 14-day chart',
+      "Designer view: the current job, today's points and rank this month.",
+    ),
+    img(
+      'mobile-designer',
+      'TeamHub designer dashboard on a phone',
+      'On a phone: the designer dashboard, laid out for touch.',
+      390,
+      844,
+    ),
+  ],
+  versions: [
+    {
+      label: 'v1',
+      title: 'In-house PHP app',
+      summary:
+        'Built for the design agency I work at. It ran the daily workflow for 12 designers and a leaderboard on the office TV.',
+      stack: ['PHP', 'MySQL / MariaDB', 'JavaScript', 'Chart.js'],
+      points: [
+        'Admin and employee roles with session checks on every page',
+        'Live timers, automatic points scoring and bonus points with an audit log',
+        'Employee analytics with date filters and CSV export',
+      ],
+    },
+    {
+      label: 'v2',
+      title: 'Next.js rebuild',
+      summary:
+        'A complete rebuild with a new interface and new features, packaged as a public demo that runs in the browser with fictional data.',
+      stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zustand', 'Recharts'],
+      points: [
+        'Comments and a full activity history on every task',
+        'Notifications for new assignments, bonuses, completions and comments',
+        'Reports with CSV export and a print-ready layout',
+        'Light and dark themes, and usable on a phone',
+      ],
+    },
   ],
   architecture: {
     summary:
