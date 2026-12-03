@@ -1,5 +1,6 @@
 import type { Profile, Stat } from '@/types/content'
 import { asset } from '@/lib/asset'
+import { siteSettings } from '@/lib/site-settings'
 
 export const profile: Profile = {
   name: 'Muhammad Nazim Ali',
@@ -16,7 +17,9 @@ export const profile: Profile = {
   phone: '+92 347 8399828',
   phoneHref: 'tel:+923478399828',
   availability: 'Available for projects and full-time roles',
-  resume: asset('/resume/Muhammad-Nazim-Ali-Resume.pdf'),
+  resume:
+    asset('/resume/Muhammad-Nazim-Ali-Resume.pdf') +
+    (siteSettings.resumeVersion ? `?v=${siteSettings.resumeVersion}` : ''),
   socials: {
     github: 'https://github.com/NazimAli28',
     linkedin: 'https://www.linkedin.com/in/mnazimali',

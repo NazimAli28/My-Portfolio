@@ -11,9 +11,11 @@ import { Block } from './Block'
 
 /** Featured projects (large, hover to scroll through the real screens), then the rest as compact rows. */
 export function Work() {
+  const more = moreItems()
+  if (!featuredProjects.length && !more.length) return null
   return (
     <Block id="work" title="Selected work">
-      <ol className="group/list space-y-6">
+      <ol className="group/list space-y-5 lg:space-y-6">
         {featuredProjects.map((p) => (
           <li key={p.slug}>
             <Featured project={p} />
@@ -21,25 +23,29 @@ export function Work() {
         ))}
       </ol>
 
-      <h3
-        className="text-muted mt-20 mb-6 font-sans text-sm font-semibold tracking-normal"
-        style={{ fontStretch: '100%' }}
-      >
-        More projects
-      </h3>
-      <ul className="group/list space-y-2">
-        {moreItems().map((it) => (
-          <li key={it.key}>
-            <Compact item={it} />
-          </li>
-        ))}
-      </ul>
+      {more.length > 0 && (
+        <>
+          <h3
+            className="text-muted mt-20 mb-6 font-sans text-sm font-semibold tracking-normal"
+            style={{ fontStretch: '100%' }}
+          >
+            More projects
+          </h3>
+          <ul className="group/list space-y-5 lg:space-y-2">
+            {more.map((it) => (
+              <li key={it.key}>
+                <Compact item={it} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </Block>
   )
 }
 
 const row =
-  'group relative rounded-2xl transition-[background-color,opacity,box-shadow] duration-300 lg:-mx-5 lg:p-5 lg:hover:bg-surface/70 lg:hover:shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] lg:group-hover/list:opacity-50 lg:hover:!opacity-100 motion-reduce:transition-none'
+  'group border-line bg-surface/60 relative rounded-2xl border p-4 transition-[background-color,opacity,box-shadow] duration-300 sm:p-5 lg:-mx-5 lg:border-transparent lg:bg-transparent lg:p-5 lg:hover:bg-surface/70 lg:hover:shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] lg:group-hover/list:opacity-50 lg:hover:!opacity-100 motion-reduce:transition-none'
 
 function Featured({ project: p }: { project: Project }) {
   const img = useRef<HTMLImageElement>(null)
@@ -153,7 +159,7 @@ function Compact({ item: it }: { item: Item }) {
   const href = it.caseStudy ?? it.live
   return (
     <article className={`${row} grid gap-4 sm:grid-cols-[11rem_1fr] sm:gap-6`}>
-      <div className="frame order-2 self-start sm:order-1">
+      <div className="frame self-start">
         <ScrollPreview
           slug={it.key}
           cover={it.cover}
@@ -162,7 +168,7 @@ function Compact({ item: it }: { item: Item }) {
           className="aspect-[16/10]"
         />
       </div>
-      <div className="order-1 sm:order-2">
+      <div>
         <h4
           className="font-sans text-lg font-semibold tracking-normal"
           style={{ fontStretch: '100%' }}

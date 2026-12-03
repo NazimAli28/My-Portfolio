@@ -1,8 +1,9 @@
 import type { SideProject } from '@/types/content'
 import { withBase } from '@/content/projects'
+import { isShown } from '@/lib/site-settings'
 
 /** Smaller builds shown as cards with a live demo. Repos are private. */
-export const sideProjects: SideProject[] = [
+export const allSideProjects: SideProject[] = [
   {
     slug: 'marketing',
     title: 'Marketing Co-Pilot',
@@ -50,3 +51,5 @@ export const sideProjects: SideProject[] = [
     }),
   },
 ]
+
+export const sideProjects = allSideProjects.filter((s) => isShown(s.slug))

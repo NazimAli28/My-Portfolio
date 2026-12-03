@@ -204,3 +204,61 @@ test.describe('accessibility (axe)', () => {
     }
   }
 })
+
+test.describe('admin', () => {
+  test('signs in, hides a project, uploads a resume and saves to GitHub', async ({ page }) => {
+    const settings = { hiddenProjects: [], resumeVersion: '' }
+    const puts: { path: string; body: { message: string; content: string; sha?: string } }[] = []
+    await page.route('https://api.github.com/**', async (route) => {
+      const req = route.request()
+      const url = new URL(req.url())
+      const path = decodeURIComponent(url.pathname.split('/contents/')[1] ?? '')
+      if (req.method() === 'GET' && path === 'src/content/site-settings.json') {
+        return route.fulfill({
+          json: {
+            sha: 'settings-sha',
+            content: Buffer.from(JSON.stringify(settings)).toString('base64'),
+          },
+        })
+      }
+      if (req.method() === 'GET' && path.endsWith('.pdf')) {
+        return route.fulfill({ json: { sha: 'pdf-sha', content: '' } })
+      }
+      if (req.method() === 'PUT') {
+        puts.push({ path, body: req.postDataJSON() })
+        return route.fulfill({
+          json: { content: { sha: `new-${puts.length}-sha00` }, commit: { sha: 'c1' } },
+        })
+      }
+      return route.fulfill({ json: { workflow_runs: [] } })
+    })
+
+    await setup(page)
+    await page.goto('/admin')
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+    await page.getByLabel('GitHub access token').fill('test-token-not-real')
+    await page.getByRole('button', { name: 'Sign in' }).click()
+
+    const opsbot = page.getByRole('switch', { name: 'Show OpsBot' })
+    await expect(opsbot).toHaveAttribute('aria-checked', 'true')
+    await opsbot.click()
+    await expect(opsbot).toHaveAttribute('aria-checked', 'false')
+
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'resume.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from('%PDF-1.4 test'),
+    })
+    await page.getByRole('button', { name: 'Save and publish' }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'Saved' })).toBeVisible()
+
+    expect(puts.map((p) => p.path)).toEqual([
+      'public/resume/Muhammad-Nazim-Ali-Resume.pdf',
+      'src/content/site-settings.json',
+    ])
+    expect(puts[0].body.sha).toBe('pdf-sha')
+    expect(puts[1].body.sha).toBe('settings-sha')
+    const saved = JSON.parse(Buffer.from(puts[1].body.content, 'base64').toString())
+    expect(saved).toEqual({ hiddenProjects: ['opsbot'], resumeVersion: 'new-1-sh' })
+  })
+})

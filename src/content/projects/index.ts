@@ -1,5 +1,6 @@
 import type { Image, Project } from '@/types/content'
 import { asset } from '@/lib/asset'
+import { isShown } from '@/lib/site-settings'
 import { resumeMatcher } from './resume-matcher'
 import { fashion } from './fashion'
 import { saleshub } from './saleshub'
@@ -17,11 +18,17 @@ export const withBase = (img: Image): Image => ({
  * Resume Matcher (no-account demo, fast) → Fashion (3D storefront, best on desktop) →
  * SalesHub (production tool, static demo) → TeamHub, OpsBot (case study only).
  */
-export const projects: Project[] = [resumeMatcher, fashion, saleshub, teamhub, opsbot].map((p) => ({
-  ...p,
-  cover: withBase(p.cover),
-  gallery: p.gallery.map(withBase),
-}))
+/** Every case study, including ones hidden from the admin page */
+export const allProjects: Project[] = [resumeMatcher, fashion, saleshub, teamhub, opsbot].map(
+  (p) => ({
+    ...p,
+    cover: withBase(p.cover),
+    gallery: p.gallery.map(withBase),
+  }),
+)
+
+/** Case studies shown on the site */
+export const projects = allProjects.filter((p) => isShown(p.slug))
 
 export const featuredProjects = projects.filter((p) => p.featured)
 
