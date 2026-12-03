@@ -20,7 +20,9 @@ export const saleshub: Project = {
     'Pest and Playwright',
   ],
   links: {
-    live: 'https://nazimali28.github.io/SalesHub-PHP-Account-Client-Management-System/',
+    live: 'https://nazimsfix-saleshub.vercel.app/',
+    liveNote:
+      'One-click demo accounts for Admin, Support, Team Lead and Sales Executive. Each role sees a different slice of the app. Fictional data that resets regularly.',
   },
   featured: true,
   cover: {
